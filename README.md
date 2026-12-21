@@ -44,7 +44,7 @@ The [canonical SVG](assets/colour-by-number.svg) contains the numbered tree geom
 
 No additional colours have been authorised.
 
-### Provisional assessment rubric
+### Assessment rubric
 
 | Criterion | Weight |
 | --- | ---: |
@@ -57,7 +57,7 @@ Grades: A (90–100), B (80–89), C (70–79), D (60–69), F (below 60), subje
 
 The model should be forgiving about ordinary colouring imperfections and honest about uncertainty. The experience is recreational, not an objective measurement of happiness.
 
-## Proposed architecture
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -77,7 +77,7 @@ Model quality, CPU latency, memory requirements and deployment costs remain to b
 
 ## Development roadmap
 
-The project is intentionally issue-driven. Implementation has not started.
+The project is intentionally issue-driven. See the delivery notes below for verification status.
 
 | Phase | Issue |
 | --- | --- |
