@@ -28,3 +28,28 @@ The [baseline](evidence/baseline.json) motivated a split between visual identifi
 The [warm follow-up](evidence/hybrid.json) ran on the same host and model with JPEG preprocessing matching the service. All 23 requests validated. The 12 gradeable cases matched all expected grades, all 63 ordered pairs agreed, mean absolute error was 0.083 points, and all three negatives were declined. Three attempts each gave blank 0, half 83, ideal 100 and occlusion insufficient. p95 was 938 ms. Sampled peak RSS including llama-server was 2,875,616 KiB.
 
 **Go for a limited synthetic production trial.** These are development-set results for the combined system. All positive fixtures registered, so this does not establish Qwen's independent grading accuracy. An early trial with extra margins caused false abstentions. Added bounding-box alignment and two blurred, off-centre JPEG tests. Perspective, clutter, paper texture and natural crayon marks remain risks. Ask participants to crop tightly and photograph straight on. Do not present scores as authoritative.
+
+## Production tuning
+
+With the default vision budget the first Render request reached the 120 s deadline. Resizing alone left the prompt size nearly constant. The [144-token trial](evidence/compact.json) passed locally but required 52.1 s cold and 25.7–28.4 s warm for the first four Render cases. Both partial trials were cancelled. They cannot establish p95.
+
+For the [production profile](evidence/production-local.json) the model receives 64–80 tokens per image. Aligned images only require a visibility decision. Unregistered photos require a short description and subject class. Only a whole tree proceeds to a second call for scores under the same deadline. The synthetic results on Apple Silicon remained unchanged in quality. Cold latency was 1,053 ms and p95 was 271 ms. Sampled combined RSS was 2,718,448 KiB. Neither local timing nor the synthetic set establishes real-world mobile performance.
+
+Additional local checks used JPEG quality 90 after padding a blurred image with 90, 180, 100 and 75 pixels of beige above, below, left and right respectively. The ideal, half and blank trees earned A, B and F. Crayons were rejected. With a 0.07 horizontal shear all four were rejected, including three false abstentions. The application advises a straight-on retake. These probes do not replace field testing with real card photographs.
+
+## Render decision · 21 December 2026 UTC
+
+The initial complete run on two CPUs and 4 GB matched all grades but missed the latency target with p95 of 33,183 ms. The revised evaluator avoids generating scores when the image fails identification. See the [Render job output](evidence/render.txt) for the successful warm run with web code e6d7434 and private service f99d87e, using the same Ollama version and model digest as the local trial.
+
+| Metric | Render CPU | Local Apple Silicon |
+| --- | ---: | ---: |
+| Requests / errors | 23 / 0 | 23 / 0 |
+| p95 | 21,888 ms | 271 ms |
+| Matching grades | 12/12 | 12/12 |
+| Ordered pairs | 63/63 | 63/63 |
+| Mean absolute error | 0.083 points | 0.083 points |
+| Insufficient evidence recognised | 3/3 | 3/3 |
+
+The repeat scores were stable. Render memory metrics sampled at 30-second resolution showed up to 3,018,993,700 bytes on the inference instance through the trial. A 2 GB instance would be too small. The 4 GB instance is the smallest tested passing size. The model was already warm when the final job began. After ten minutes idle the next submission can take longer. This benchmark does not cover simultaneous users or establish accuracy on unregistered photographs.
+
+**Go for optional recreational use** with the stated limitations. If the production distribution changes, retest on independently labelled, anonymous examples. Keep the gift unconditional irrespective of service availability.

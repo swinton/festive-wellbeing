@@ -1,12 +1,13 @@
-import { chromium, devices } from 'playwright-core'
+import { chromium, devices, webkit } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 
 const origin = new URL(process.argv[2])
 if (origin.protocol !== 'https:' && origin.hostname !== '127.0.0.1') throw Error('Use HTTPS')
-const browser = await chromium.launch({channel:'chrome'})
+const safari = process.argv[3] === 'webkit'
+const browser = safari ? await webkit.launch() : await chromium.launch({channel:'chrome'})
 try {
-  const page = await browser.newPage(devices['Pixel 7'])
+  const page = await browser.newPage(devices[safari ? 'iPhone 13' : 'Pixel 7'])
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -55,7 +56,7 @@ try {
   assert.equal(await page.innerText('#outcome'),'A clearer view, please')
   assert.equal(await page.locator('#scores dd').count(),0)
   assert.deepEqual(errors,[])
-  console.log('Mobile Chrome emulation passed at', origin.origin)
+  console.log(browser.browserType().name(), 'mobile emulation passed at', origin.origin)
 } finally {
   await browser.close()
 }

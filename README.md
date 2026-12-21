@@ -4,6 +4,8 @@
 
 Established 2026 · Serving humanity
 
+[Visit the Centre](https://festive-centre.onrender.com) · [Print the A7 supplement](deploy/centre-slip.pdf) · [Read the evaluation](benchmark/evaluation.md)
+
 ## Welcome
 
 Your festive experience has been carefully designed for your enjoyment. Five optimal colours have been selected on your behalf. The Centre looks forward to acknowledging your achievement.
@@ -55,7 +57,7 @@ No additional colours have been authorised.
 
 Grades: A (90–100), B (80–89), C (70–79), D (60–69), F (below 60), subject to the rounding policy defined in the assessment contract. Insufficient photographic evidence is a separate outcome, not a failing grade.
 
-The model should be forgiving about ordinary colouring imperfections and honest about uncertainty. The experience is recreational, not an objective measurement of happiness.
+The combined evaluator should be forgiving about ordinary colouring imperfections and honest about uncertainty. The experience is recreational, not an objective measurement of happiness.
 
 ## Architecture
 
@@ -73,7 +75,7 @@ flowchart TD
 - **Persistence:** none. No accounts, database, stored photographs, or background queues.
 - **Privacy:** bound uploads, avoid logging image payloads, and keep personal photographs, names and private card content out of the public repository.
 
-Model quality, CPU latency, memory requirements and deployment costs remain to be measured. Do not provision paid infrastructure without approval.
+Qwen checks tree visibility. For aligned photos, the server measures each region against the SVG. For other views, Qwen classifies the subject before its scores can be accepted. Raw model text stays out of the browser. See [evaluation results and limitations](benchmark/evaluation.md) and the [Render runbook](deploy/README.md).
 
 ## Development roadmap
 
