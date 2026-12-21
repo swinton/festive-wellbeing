@@ -43,7 +43,7 @@ try {
       const row = {id,attempt,expected}
       const start = performance.now()
       try {
-        row.actual = assess(await infer(image, AbortSignal.timeout(120000), raw => { row.raw = raw }))
+        row.actual = assess(await infer(image, AbortSignal.timeout(120000), raw => { (row.responses ??= []).push(raw) }))
       } catch (error) {
         row.error = error.name
       }

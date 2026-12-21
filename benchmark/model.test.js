@@ -29,7 +29,7 @@ test('Ollama sends reference then evidence and rejects truncated output', async 
     const images = body.messages[1].images
     assert.match(images[0],/^iVBOR/)
     assert.equal(images[1],candidate.toString('base64'))
-    return Response.json({done,message:{content:JSON.stringify({subject:'other',observation:'Unclear.',scores:{completeness:0,mapping:0,palette:0,craftsmanship:0}})}})
+    return Response.json({done,message:{content:JSON.stringify({subject:'other',observation:'Unclear.'})}})
   })
   assert.deepEqual(await infer(candidate),reply)
   done = false
@@ -45,4 +45,20 @@ test('release checks reject unstable evidence and incomplete runs', () => {
   assert.deepEqual(failures(good),[])
   assert.deepEqual(failures({...good,requests:22,p95Ms:30001,repeats:{...repeats,blank:[0,11,0]}}),
     ['complete','latency','stability'])
+})
+
+test('unregistered whole trees receive a separate scoring request under the same deadline',async t=>{
+  const candidate = await readFile(new URL('./fixtures/crayons.png',import.meta.url))
+  const signal = AbortSignal.timeout(5000)
+  const scores = {completeness:86,mapping:90,palette:95,craftsmanship:77}
+  const replies = [{subject:'whole numbered tree',observation:'Tree visible.'},scores]
+  t.mock.method(globalThis,'fetch',async (_,request)=>{
+    assert.equal(request.signal,signal)
+    const message={content:JSON.stringify(replies.shift())}
+    return Response.json({done:true,message})
+  })
+  const result=await infer(candidate,signal)
+  assert.deepEqual(result.scores,scores)
+  assert.equal(replies.length,0)
+  assert.ok(!JSON.stringify(result).includes('Tree visible.'))
 })

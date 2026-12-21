@@ -10,28 +10,20 @@ export const host = process.env.OLLAMA_URL || `http://${process.env.OLLAMA_HOSTP
 const artwork = fileURLToPath(new URL('../assets/colour-by-number.svg', import.meta.url))
 const reference = (await sharp(artwork, { density: 288 }).png().toBuffer()).toString('base64')
 
-function contract(scan) {
-  const format = {
-    type:'object',additionalProperties:false,required:scan ? ['visible'] : ['observation','subject','scores'],
-    properties:{
-      ...(scan ? {visible:{type:'boolean'}} : {}),
-      ...(scan ? {} : {observation:{type:'string',minLength:1,maxLength:45}}),
-      ...(scan ? {} : {subject:{type:'string',enum:['other','partial tree','whole numbered tree']},scores:schema.properties.scores.anyOf[1]})
-    }
-  }
-  return {format,valid:new Ajv().compile(format)}
+const validator = new Ajv()
+function contract(properties) {
+  const format = {type:'object',additionalProperties:false,required:Object.keys(properties),properties}
+  return {format,valid:validator.compile(format)}
 }
 
-const registered = contract(true)
-const photographic = contract(false)
+const registered = contract({visible:{type:'boolean'}})
+const photographic = contract({
+  observation:{type:'string',minLength:1,maxLength:45},
+  subject:{type:'string',enum:['other','partial tree','whole numbered tree']}
+})
+const scoring = contract(schema.properties.scores.anyOf[1].properties)
 
-export async function infer(buffer, signal, capture) {
-  const scan = await measure(buffer)
-  const instructions = scan
-    ? 'The outlines have been registered to the reference. Measured percentages: '+JSON.stringify(scan.scores)+
-      '. Use these measurements for scores. A matching blank tree IS visible. Describe only one visible feature.'
-    : 'First describe the actual object in image two in a short sentence. Is the ENTIRE paper Christmas tree with FOUR triangular tiers and trunk visible there? If another object, cut off or partly hidden, classify as other or partial tree and zero all percentages.'
-  const {format, valid} = scan ? registered : photographic
+async function ask(buffer, signal, capture, {format, valid}, instructions) {
   const response = await fetch(new URL('/api/chat', host), {
     method: 'POST', signal, redirect: 'error',
     headers: { 'Content-Type': 'application/json' },
@@ -53,13 +45,27 @@ ${rubric}` },
   capture?.(result.message?.content)
   if (!result.done || result.done_reason === 'length') throw new SyntaxError('Incomplete response')
   const data = JSON.parse(result.message.content)
-  if (!valid(data) || (!scan && !data.observation.trim())) throw Error('Invalid vision output')
+  if (!valid(data)) throw Error('Invalid vision output')
+  return data
+}
+
+export async function infer(buffer, signal, capture) {
+  const scan = await measure(buffer)
+  const instructions = scan
+    ? 'The outlines have been registered to the reference. Measured percentages: '+JSON.stringify(scan.scores)+
+      '. A matching blank tree IS visible. Confirm the whole tree is visible.'
+    : 'First describe the actual object in image two in a short sentence. Is the ENTIRE paper Christmas tree with FOUR triangular tiers and trunk visible there? If another object, cut off or partly hidden, classify as other or partial tree.'
+  const data = await ask(buffer,signal,capture,scan ? registered : photographic,instructions)
+  if (!scan && !data.observation.trim()) throw Error('Empty description')
   // Keep the model's free text out of the UI. It can echo private text, invent
   // details or end mid-sentence. Only the synthetic CLI captures raw output.
   const visible = scan ? data.visible : data.subject === 'whole numbered tree'
   if (!visible) return {evidence:'insufficient', scores:null,
     observations:['Please photograph the tree straight on, with a narrow, even margin around it.']}
-  const scores = scan ? scan.scores : data.scores
+  // Skip score generation entirely for rejected images. Both calls share
+  // the original deadline so a difficult photograph cannot extend the request.
+  const scores = scan ? scan.scores : await ask(buffer,signal,capture,scoring,
+    'Estimate all four percentages on the visible tree in the second image. Use zero throughout for a blank tree.')
   const note = !scan ? 'The Centre estimated these marks visually. A closer crop may improve precision.' :
     scores.completeness === 0 ? 'All eighteen regions are awaiting their first colour.' :
     scores.mapping === 100 ? 'Every colour detected has found its allotted place.' :
