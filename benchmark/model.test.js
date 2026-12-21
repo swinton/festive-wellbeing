@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { summarise } from './metrics.js'
 import { infer, model } from '../src/inference.js'
-import { schema } from '../src/rubric.js'
+import { readFile } from 'node:fs/promises'
 
 test('accuracy uses first attempts and keeps abstentions visible', () => {
   const low = {evidence:'sufficient',score:30,grade:'F'}
@@ -19,19 +19,30 @@ test('accuracy uses first attempts and keeps abstentions visible', () => {
 })
 
 test('Ollama sends reference then evidence and rejects truncated output', async t => {
-  const candidate = Buffer.from('synthetic')
-  const reply = {evidence:'insufficient',scores:null,observations:['Unclear.']}
+  const candidate = await readFile(new URL('./fixtures/crayons.png',import.meta.url))
+  const reply = {evidence:'insufficient',scores:null,observations:['Please photograph the tree straight on, with a narrow, even margin around it.']}
   let done = true
   t.mock.method(globalThis,'fetch',async (_, request) => {
     const body = JSON.parse(request.body)
     assert.equal(body.model,model)
-    assert.deepEqual(body.format,schema)
+    assert.equal(body.format.properties.subject.type,'string')
     const images = body.messages[1].images
     assert.match(images[0],/^iVBOR/)
     assert.equal(images[1],candidate.toString('base64'))
-    return Response.json({done,message:{content:JSON.stringify(reply)}})
+    return Response.json({done,message:{content:JSON.stringify({subject:'other',observation:'Unclear.',scores:{completeness:0,mapping:0,palette:0,craftsmanship:0}})}})
   })
   assert.deepEqual(await infer(candidate),reply)
   done = false
   await assert.rejects(infer(candidate),SyntaxError)
+})
+
+import { failures } from './gates.js'
+test('release checks reject unstable evidence and incomplete runs', () => {
+  const repeats = {blank:[0,0,0],half:[83,83,83],ideal:[100,100,100],
+    occlusion:Array(3).fill('insufficient')}
+  const good = {requests:23,scorable:12,graded:12,errors:0,falseAbstentions:0,
+    insufficientRecall:1,rankingAgreement:.85,meanAbsoluteError:10,gradeAgreement:.75,p95Ms:30000,repeats}
+  assert.deepEqual(failures(good),[])
+  assert.deepEqual(failures({...good,requests:22,p95Ms:30001,repeats:{...repeats,blank:[0,11,0]}}),
+    ['complete','latency','stability'])
 })

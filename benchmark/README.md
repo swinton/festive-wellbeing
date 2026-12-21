@@ -1,6 +1,6 @@
 # Local evaluation on Lobot
 
-**No-go for real grading pending evidence.** Ollama was unavailable in the development environment. No model measurements or quality claims are available. Mock UI results carry no evaluation value.
+See [measured results](evaluation.md) for baseline failure and the subsequent hybrid trial. The benchmark exits nonzero on failed [quality gates](gates.js).
 
 Install [Ollama 0.40.25](https://github.com/ollama/ollama/releases/tag/v0.40.25), start `ollama serve` if necessary and run from the repository root with dependencies installed.
 
