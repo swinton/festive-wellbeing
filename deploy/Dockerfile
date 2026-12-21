@@ -8,6 +8,7 @@ RUN set -eu; ollama serve & pid=$!; \
 FROM ollama/ollama:0.40.25
 COPY --from=weights /models /models
 ENV OLLAMA_MODELS=/models OLLAMA_HOST=0.0.0.0:11434 OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_QUEUE=1 OLLAMA_NO_CLOUD=1
+ENV LLAMA_ARG_IMAGE_MIN_TOKENS=64 LLAMA_ARG_IMAGE_MAX_TOKENS=144
 EXPOSE 11434
 ENTRYPOINT ["/bin/ollama"]
 CMD ["serve"]
