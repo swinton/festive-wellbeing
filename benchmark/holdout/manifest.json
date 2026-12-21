@@ -1,0 +1,89 @@
+{
+  "type": "independent synthetic manual-test candidates",
+  "palette": {
+    "1": "#218246",
+    "2": "#a4c94e",
+    "3": "#f4d53c",
+    "4": "#d3383c",
+    "5": "#88532f"
+  },
+  "cases": [
+    {
+      "file": "01-blank.png",
+      "filled_regions": 0,
+      "total_regions": 18,
+      "wrong_regions": [],
+      "note": "All 18 regions blank; assess as very low completion."
+    },
+    {
+      "file": "02-minimal-attempt.png",
+      "filled_regions": 2,
+      "total_regions": 18,
+      "wrong_regions": [],
+      "note": "2 of 18 regions coloured correctly; very low completion."
+    },
+    {
+      "file": "03-half-complete.png",
+      "filled_regions": 9,
+      "total_regions": 18,
+      "wrong_regions": [],
+      "note": "9 of 18 regions coloured correctly; partial completion."
+    },
+    {
+      "file": "04-unauthorised-palette.png",
+      "filled_regions": 18,
+      "total_regions": 18,
+      "wrong_regions": [
+        "star",
+        "tier-1-left",
+        "tier-2-right",
+        "trunk"
+      ],
+      "note": "All regions coloured; 4 unauthorised pigments; mapping and palette should be penalised."
+    },
+    {
+      "file": "05-swapped-greens.png",
+      "filled_regions": 18,
+      "total_regions": 18,
+      "wrong_regions": [
+        "tier-1-left",
+        "tier-1-right",
+        "tier-2-left",
+        "tier-2-right",
+        "tier-3-left",
+        "tier-3-right",
+        "tier-4-left",
+        "tier-4-right"
+      ],
+      "note": "All regions filled; 8 foliage regions use the wrong authorised green; palette compliant but mapping poor."
+    },
+    {
+      "file": "06-nearly-complete.png",
+      "filled_regions": 17,
+      "total_regions": 18,
+      "wrong_regions": [],
+      "note": "17 of 18 correct, one small ornament unfilled; high score expected."
+    },
+    {
+      "file": "07-messy-but-correct.png",
+      "filled_regions": 18,
+      "total_regions": 18,
+      "wrong_regions": [],
+      "note": "All 18 correct; intentional spill outside outlines; craftsmanship only should be penalised."
+    },
+    {
+      "file": "08-exemplary.png",
+      "filled_regions": 18,
+      "total_regions": 18,
+      "wrong_regions": [],
+      "note": "All 18 correct with even coverage; highest score expected."
+    },
+    {
+      "file": "09-obscured-evidence.png",
+      "filled_regions": 18,
+      "total_regions": 18,
+      "wrong_regions": [],
+      "note": "Most of tree hidden; insufficient evidence rather than a failing grade."
+    }
+  ]
+}
