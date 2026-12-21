@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 export const model = 'qwen3-vl:2b-instruct'
 export const options = { temperature: 0, seed: 42, num_ctx: 4096, num_predict: 384 }
-export const host = process.env.OLLAMA_URL || 'http://127.0.0.1:11434'
+export const host = process.env.OLLAMA_URL || `http://${process.env.OLLAMA_HOSTPORT || '127.0.0.1:11434'}`
 const artwork = fileURLToPath(new URL('../assets/colour-by-number.svg', import.meta.url))
 const reference = (await sharp(artwork, { density: 288 }).png().toBuffer()).toString('base64')
 

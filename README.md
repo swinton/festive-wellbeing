@@ -99,3 +99,24 @@ The goal is a reproducible, locally runnable, deployment-ready application. Repo
 ---
 
 *Your satisfaction has been anticipated.*
+
+## Run locally
+
+Use Node 24 LTS and npm at the repository root.
+
+```sh
+npm ci
+npm test
+npm run smoke   # requires Google Chrome
+npm start
+```
+
+Open http://127.0.0.1:3000 and choose [a synthetic sample](benchmark/fixtures/ideal.png). Mock mode returns the same clearly marked B for every valid upload. Stop with Ctrl-C. For genuine assessments, follow the [Lobot evaluation guide](benchmark/README.md) to install and test Ollama, then run `MODE=ollama npm start`. The default local endpoint is http://127.0.0.1:11434. Set OLLAMA_URL only to a trusted private inference origin. Failures never switch to mock.
+
+```sh
+curl -F image=@benchmark/fixtures/ideal.png http://127.0.0.1:3000/verify
+```
+
+See [the scoring contract](src/rubric.js), [response shapes](AGENTS.md), [labelled contact sheet](benchmark/fixtures/README.md) and [release runbook](deploy/README.md). Generate cases with `npm run fixtures` and evaluate with `npm run bench`. Scores are rounded half up once after weighting. Model output passes JSON Schema and cross-field checks. Clear blank trees earn zero. Unclear photos receive guidance without a grade.
+
+The server accepts one still JPEG, PNG or WebP of known length up to 8 MiB, at least 128 pixels on each side and at most 25 MP. It auto-orients, strips metadata and fits within 1024 pixels before inference. One request at a time per process, ten attempts per IP per minute, 30 seconds to upload and 120 seconds for inference. A busy service returns 503. The health route reports mode and process liveness only.
