@@ -6,6 +6,8 @@ RUN npm ci --omit=dev
 COPY src src
 COPY public public
 COPY assets assets
+COPY benchmark benchmark
+RUN mkdir -p benchmark/results && chown node:node benchmark/results
 USER node
 ENV NODE_ENV=production MODE=ollama BIND_ADDRESS=0.0.0.0
 EXPOSE 3000
