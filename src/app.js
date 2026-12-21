@@ -28,6 +28,7 @@ export function createApp({mode='mock', predict, timeout=120000, requests=10}={}
     next()
   })
   app.get('/health',(req,res)=>res.json({mode}))
+  app.get('/tree.svg', (req,res)=>res.sendFile('colour-by-number.svg',{root:'assets'}))
   app.use(express.static('public'))
   let busy=false
   app.post('/verify',rateLimit({windowMs:60000,limit:requests,
