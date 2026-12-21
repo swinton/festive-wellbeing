@@ -26,6 +26,12 @@ Christmas is unconditional. Machine approval is optional.
 4. The application validates the model's structured assessment and calculates the weighted grade deterministically.
 5. The Centre delivers its assessment of the participant's festive achievement.
 
+### Canonical assignment artwork
+
+![Uncoloured festive tree with 18 numbered regions](assets/colour-by-number.svg)
+
+The [canonical SVG](assets/colour-by-number.svg) contains the numbered tree geometry extracted from the printed card, without recipient-specific content. Each of its 18 regions has a stable `id` and `data-pigment` attribute. The separate `labels` group can be preserved or hidden during fixture generation. Change individual region fills to produce deterministic test images; ornaments are layered on top of the tree tiers.
+
 ### Authorised pigment specification
 
 | Region number | Colour |
