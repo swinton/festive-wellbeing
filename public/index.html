@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card assessment · The Centre for Festive Wellbeing</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 76 52" aria-hidden="true" width="68">
+    <path fill="#da6843" d="M16 36a22 22 0 0 1 44 0"/>
+    <path fill="none" stroke="currentColor" stroke-width="3" d="M0 36h76M8 43h60M18 50h40M38 0v9M20 5l5 8M56 5l-5 8M7 18l8 5M69 18l-8 5"/>
+  </svg>
+  <strong>The Centre for<br>Festive Wellbeing</strong>
+  <span class="serial">Seasonal services &nbsp; / &nbsp; 2026</span>
+</header>
+<main>
+  <section class="intro">
+    <img src="/winter.svg" alt="">
+    <div>
+      <h1>We have taken the uncertainty out of <em>joy.</em></h1>
+      <p>Five optimal colours have been selected on your behalf. The Centre would be delighted to see your tree.</p>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="heading">
+    <div class="row"><span>Form 01</span><span id="mode" role="status">Checking service…</span></div>
+    <h2 id="heading">Card assessment</h2>
+    <p>Participation is voluntary. Your gift is unconditional, whatever the result.</p>
+    <form id="form">
+      <fieldset id="pick">
+        <legend>Frame the whole tree in good light. Leave out faces, names and private messages.</legend>
+        <label class="action primary"><input id="camera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Take a photo
+        </label>
+        <label class="action"><input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>
+          Choose a photo
+        </label>
+        <small>JPEG, PNG or WebP · up to 8 MiB<br>At least 128 px each way · up to 25 megapixels</small>
+      </fieldset>
+      <img id="preview" alt="Your selected photograph" hidden>
+      <p id="status" role="status"></p>
+      <section id="result" hidden tabindex="-1" aria-labelledby="outcome">
+        <h3 id="outcome"></h3>
+        <p id="feedback"></p>
+        <dl id="scores"></dl>
+        <ul id="notes"></ul>
+      </section>
+      <button id="submit" class="action primary" hidden>Assess my tree</button>
+      <button id="retake" type="button" class="action" hidden>Retake or choose another</button>
+    </form>
+    <p class="privacy">Only when you submit do we send your photo to the Centre. AI assessment is approximate. We process your image in memory and do not save it.</p>
+  </section>
+</main>
+<footer>Participation is voluntary. Satisfaction is anticipated.</footer>
+</body>
+</html>
