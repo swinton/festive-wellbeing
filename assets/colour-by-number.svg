@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 187" role="img" aria-labelledby="title description">
+  <title id="title">Festive colour-by-number assignment</title>
+  <desc id="description">Eighteen numbered regions. 1 Green, 2 Yellow Green, 3 Yellow, 4 Red, 5 Brown.</desc>
+  <!-- Geometry and label positions extracted from the printed card; personal content omitted. -->
+  <rect width="192" height="187" fill="#fff" />
+  <g id="regions" stroke="#000" stroke-width="0.947" fill="#fff">
+    <path id="star" data-pigment="3" d="M 96.000 9.117 L 99.873 19.434 L 110.882 19.929 L 102.266 26.800 L 105.197 37.423 L 96.000 31.353 L 86.803 37.423 L 89.734 26.800 L 81.119 19.929 L 92.128 19.434 L 96.000 9.117 Z" />
+    <path id="tier-1-left" data-pigment="1" d="M 96.000 44.529 L 68.000 78.294 L 96.000 78.294 L 96.000 44.529 Z" />
+    <path id="tier-1-right" data-pigment="2" d="M 96.000 44.529 L 96.000 78.294 L 124.000 78.294 L 96.000 44.529 Z" />
+    <path id="tier-2-left" data-pigment="2" d="M 77.059 78.294 L 96.000 78.294 L 96.000 107.117 L 50.706 107.117 L 77.059 78.294 Z" />
+    <path id="tier-2-right" data-pigment="1" d="M 96.000 78.294 L 114.942 78.294 L 141.295 107.117 L 96.000 107.117 L 96.000 78.294 Z" />
+    <path id="tier-3-left" data-pigment="1" d="M 61.412 107.117 L 96.000 107.117 L 96.000 135.941 L 33.412 135.941 L 61.412 107.117 Z" />
+    <path id="tier-3-right" data-pigment="2" d="M 96.000 107.117 L 130.589 107.117 L 158.589 135.941 L 96.000 135.941 L 96.000 107.117 Z" />
+    <path id="tier-4-left" data-pigment="2" d="M 44.942 135.941 L 96.000 135.941 L 96.000 160.647 L 17.765 160.647 L 44.942 135.941 Z" />
+    <path id="tier-4-right" data-pigment="1" d="M 96.000 135.941 L 147.059 135.941 L 174.236 160.647 L 96.000 160.647 L 96.000 135.941 Z" />
+    <rect id="trunk" data-pigment="5" x="87.765" y="160.647" width="16.471" height="19.765" />
+    <circle id="tier-1-ornament-left" data-pigment="3" cx="68.000" cy="78.294" r="6.588" />
+    <circle id="tier-1-ornament-right" data-pigment="4" cx="124.000" cy="78.294" r="6.588" />
+    <circle id="tier-2-ornament-left" data-pigment="4" cx="50.706" cy="107.117" r="6.588" />
+    <circle id="tier-2-ornament-right" data-pigment="3" cx="141.294" cy="107.117" r="6.588" />
+    <circle id="tier-3-ornament-left" data-pigment="3" cx="33.412" cy="135.941" r="6.588" />
+    <circle id="tier-3-ornament-right" data-pigment="4" cx="158.589" cy="135.941" r="6.588" />
+    <circle id="tier-4-ornament-left" data-pigment="4" cx="17.765" cy="160.647" r="6.588" />
+    <circle id="tier-4-ornament-right" data-pigment="3" cx="174.236" cy="160.647" r="6.588" />
+  </g>
+  <g id="labels" fill="#000" font-family="Helvetica, Arial, sans-serif" font-size="6.588">
+    <text data-region="star" x="94.168" y="27.235">3</text>
+    <text data-region="tier-1-left" x="84.835" y="69.510">1</text>
+    <text data-region="tier-1-right" x="103.502" y="69.510">2</text>
+    <text data-region="tier-1-ornament-left" x="66.168" y="80.764">3</text>
+    <text data-region="tier-1-ornament-right" x="122.168" y="80.764">4</text>
+    <text data-region="tier-2-left" x="78.110" y="95.176">2</text>
+    <text data-region="tier-2-right" x="110.227" y="95.176">1</text>
+    <text data-region="tier-2-ornament-left" x="48.874" y="109.588">4</text>
+    <text data-region="tier-2-ornament-right" x="139.463" y="109.588">3</text>
+    <text data-region="tier-3-left" x="69.874" y="124.000">1</text>
+    <text data-region="tier-3-right" x="118.462" y="124.000">2</text>
+    <text data-region="tier-3-ornament-left" x="31.580" y="138.412">3</text>
+    <text data-region="tier-3-ornament-right" x="156.757" y="138.412">4</text>
+    <text data-region="tier-4-left" x="61.845" y="150.765">2</text>
+    <text data-region="tier-4-right" x="126.492" y="150.765">1</text>
+    <text data-region="tier-4-ornament-left" x="15.933" y="163.117">4</text>
+    <text data-region="tier-4-ornament-right" x="172.404" y="163.117">3</text>
+    <text data-region="trunk" x="94.168" y="173.000">5</text>
+  </g>
+</svg>
