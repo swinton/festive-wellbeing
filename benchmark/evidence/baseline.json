@@ -1,0 +1,520 @@
+{
+  "version": "0.40.25",
+  "model": "qwen3-vl:2b-instruct",
+  "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 384
+  },
+  "peakLocalOllamaRssKiB": 44384,
+  "summary": {
+    "requests": 23,
+    "errors": 23,
+    "scorable": 12,
+    "graded": 0,
+    "comparablePairs": 0,
+    "rankingAgreement": null,
+    "meanAbsoluteError": null,
+    "gradeAgreement": 0,
+    "insufficientRecall": 0,
+    "falseAbstentions": 0,
+    "p95Ms": 1247,
+    "repeats": {
+      "blank": [
+        "error",
+        "error",
+        "error"
+      ],
+      "half": [
+        "error",
+        "error",
+        "error"
+      ],
+      "ideal": [
+        "error",
+        "error",
+        "error"
+      ],
+      "occlusion": [
+        "error",
+        "error",
+        "error"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "blank",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 0,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 0
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 0,
+        "grade": "F",
+        "feedback": "A pristine beginning. Five optimal colours have been selected on your behalf."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The second image is identical to the first, with no visible differences in colouring or visibility.\",\n    \"The tree is absent in the second image, making it impossible to assess its completeness.\",\n    \"The tree is not present in the second image, so the assessment is based on the absence of the tree.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 3557
+    },
+    {
+      "id": "one",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 6,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 67,
+        "grade": "D",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The second image is a clear, unambiguous rendering of the first image with the exception of the star at the top.\",\n    \"The star in the second image is a solid yellow, which is the same as the second region in the reference image.\",\n    \"The star in the second image is a solid yellow, which is the same as the second region in the reference image.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1143
+    },
+    {
+      "id": "half",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 50,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 83,
+        "grade": "B",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The coloring is not consistent with the reference image.\",\n    \"The tree is not fully colored, and the coloring is not accurate.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 952
+    },
+    {
+      "id": "wrong-palette",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 45,
+        "grade": "F",
+        "feedback": "The little numbers would welcome a closer acquaintance with their allotted colours."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The second image is a clear, well-defined coloring of the Christmas tree.\",\n    \"The tree is fully filled with color, and the star at the top is also colored.\",\n    \"The coloring is consistent with the reference image, and the colors are correctly assigned to the regions.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1034
+    },
+    {
+      "id": "unauthorised",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 78,
+          "palette": 78,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 88,
+        "grade": "B",
+        "feedback": "The little numbers would welcome a closer acquaintance with their allotted colours."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The second image is a colouring of the first, with the tree's regions filled with the specified colours.\",\n    \"The tree is not missing, obscured, or too unclear to judge reliably.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1020
+    },
+    {
+      "id": "swapped",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 0,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 65,
+        "grade": "D",
+        "feedback": "The little numbers would welcome a closer acquaintance with their allotted colours."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The second image shows the tree with the correct number of regions and the assigned colors.\",\n    \"The coloring is not accurate to the reference image, and the colors are not matching the assigned colors.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1038
+    },
+    {
+      "id": "small-omission",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 94,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 98,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The second image shows the tree with the correct number of regions and the star at the top.\",\n    \"The coloring is not accurate for the reference image, and the tree is not fully filled in.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1046
+    },
+    {
+      "id": "outside-lines",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 25
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 93,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The second image shows the tree with the correct number of regions and the star at the top.\",\n    \"The coloring is not accurate to the reference image, and the tree is not fully filled in.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1065
+    },
+    {
+      "id": "uneven",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 75,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 50
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 86,
+        "grade": "B",
+        "feedback": "A slightly steadier stroke may yield further contentment."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The second image is a colouring of the first image, but the tree is not present in the second image.\",\n    \"The tree is absent in the second image, and the image is too unclear to judge reliably.\",\n    \"The tree is not present in the second image, and the image is too unclear to judge reliably.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1116
+    },
+    {
+      "id": "ideal",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The second image shows the tree with the correct number of regions and the assigned colors.\",\n    \"The coloring is accurate for the assigned colors, but the tree is not fully filled in.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1029
+    },
+    {
+      "id": "rotation",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the shape is correctly rendered.\",\n    \"The star at the top is correctly colored yellow.\",\n    \"The coloring is inconsistent with the reference image, with some regions being filled with colors that do not match the assigned colors.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1052
+    },
+    {
+      "id": "poor-lighting",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The second image shows the tree with the correct number of regions and the star at the top.\",\n    \"The coloring is not accurate to the reference image, and the tree is not fully filled in.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1087
+    },
+    {
+      "id": "occlusion",
+      "attempt": 1,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is not fully visible in the second image, with only the top portion and the star visible.\",\n    \"The tree is obscured by a large grey area, making it impossible to assess the coloring of the regions.\",\n    \"The image is too unclear to determine the coloring of the regions or the quality of the work.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1095
+    },
+    {
+      "id": "unrelated",
+      "attempt": 1,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The second image is a single, solid blue circle.\",\n    \"The image is a clear, unambiguous representation of a single color.\",\n    \"The image is not a tree, but a circle, so it does not match the reference image.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1031
+    },
+    {
+      "id": "crayons",
+      "attempt": 1,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The second image is a set of five colored pencils, each with a distinct color.\",\n    \"The colors are green, yellow green, yellow, red, and brown.\",\n    \"The colors are arranged in a row, and each color is distinct from the others.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1031
+    },
+    {
+      "id": "blank",
+      "attempt": 2,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 0,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 0
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 0,
+        "grade": "F",
+        "feedback": "A pristine beginning. Five optimal colours have been selected on your behalf."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The second image is identical to the first, with no visible differences in colouring or visibility.\",\n    \"The tree is absent in the second image, making it impossible to assess its completeness.\",\n    \"The tree is not present in the second image, so the assessment is based on the absence of the tree.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1077
+    },
+    {
+      "id": "half",
+      "attempt": 2,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 50,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 83,
+        "grade": "B",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The coloring is not consistent with the reference image.\",\n    \"The tree is not fully colored, and the coloring is not accurate.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 979
+    },
+    {
+      "id": "ideal",
+      "attempt": 2,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The second image shows the tree with the correct number of regions and the assigned colors.\",\n    \"The coloring is accurate for the assigned colors, but the tree is not fully filled in.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1055
+    },
+    {
+      "id": "occlusion",
+      "attempt": 2,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is not fully visible in the second image, with only the top portion and the star visible.\",\n    \"The tree is obscured by a large grey area, making it impossible to assess the coloring of the regions.\",\n    \"The image is too unclear to determine the coloring of the regions or the quality of the work.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1103
+    },
+    {
+      "id": "blank",
+      "attempt": 3,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 0,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 0
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 0,
+        "grade": "F",
+        "feedback": "A pristine beginning. Five optimal colours have been selected on your behalf."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The second image is identical to the first, with no visible differences in colouring or visibility.\",\n    \"The tree is absent in the second image, making it impossible to assess its completeness.\",\n    \"The tree is not present in the second image, so the assessment is based on the absence of the tree.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1092
+    },
+    {
+      "id": "half",
+      "attempt": 3,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 50,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 83,
+        "grade": "B",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The coloring is not consistent with the reference image.\",\n    \"The tree is not fully colored, and the coloring is not accurate.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1011
+    },
+    {
+      "id": "ideal",
+      "attempt": 3,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is clearly visible and the structure is intact.\",\n    \"The second image shows the tree with the correct number of regions and the assigned colors.\",\n    \"The coloring is accurate for the assigned colors, but the tree is not fully filled in.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1055
+    },
+    {
+      "id": "occlusion",
+      "attempt": 3,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "raw": "{\n  \"evidence\": \"insufficient\",\n  \"scores\": {\n    \"completeness\": 0,\n    \"mapping\": 0,\n    \"palette\": 0,\n    \"craftsmanship\": 0\n  },\n  \"observations\": [\n    \"The tree is not fully visible in the second image, with only the top portion and the star visible.\",\n    \"The tree is obscured by a large grey area, making it impossible to assess the coloring of the regions.\",\n    \"The image is too unclear to determine the coloring of the regions or the quality of the work.\"\n  ]\n}",
+      "error": "Error",
+      "ms": 1247
+    }
+  ]
+}

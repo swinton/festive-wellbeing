@@ -1,0 +1,42 @@
+2026-12-21 02:07:31  blank 1 13206 sufficient
+2026-12-21 02:07:46  one 1 15092 sufficient
+2026-12-21 02:08:03  half 1 16286 sufficient
+2026-12-21 02:08:18  wrong-palette 1 15078 sufficient
+2026-12-21 02:08:33  unauthorised 1 15285 sufficient
+2026-12-21 02:08:50  swapped 1 16585 sufficient
+2026-12-21 02:09:06  small-omission 1 16189 sufficient
+2026-12-21 02:09:22  outside-lines 1 16255 sufficient
+2026-12-21 02:09:38  uneven 1 15990 sufficient
+2026-12-21 02:09:53  ideal 1 15181 sufficient
+2026-12-21 02:10:09  rotation 1 15182 sufficient
+2026-12-21 02:10:25  poor-lighting 1 15889 sufficient
+2026-12-21 02:10:46  occlusion 1 21888 insufficient
+2026-12-21 02:11:07  unrelated 1 20059 insufficient
+2026-12-21 02:11:27  crayons 1 20379 insufficient
+2026-12-21 02:11:42  blank 2 14883 sufficient
+2026-12-21 02:11:58  half 2 15783 sufficient
+2026-12-21 02:12:13  ideal 2 14987 sufficient
+2026-12-21 02:12:34  occlusion 2 21590 insufficient
+2026-12-21 02:12:50  blank 3 16078 sufficient
+2026-12-21 02:13:07  half 3 16983 sufficient
+2026-12-21 02:13:23  ideal 3 15955 sufficient
+2026-12-21 02:13:46  occlusion 3 22676 insufficient
+2026-12-21 02:13:46  /app/benchmark/results/1797818838664.json {
+2026-12-21 02:13:46    requests: 23,
+2026-12-21 02:13:46    errors: 0,
+2026-12-21 02:13:46    scorable: 12,
+2026-12-21 02:13:46    graded: 12,
+2026-12-21 02:13:46    comparablePairs: 63,
+2026-12-21 02:13:46    rankingAgreement: 1,
+2026-12-21 02:13:46    meanAbsoluteError: 0.08333333333333333,
+2026-12-21 02:13:46    gradeAgreement: 1,
+2026-12-21 02:13:46    insufficientRecall: 1,
+2026-12-21 02:13:46    falseAbstentions: 0,
+2026-12-21 02:13:46    p95Ms: 21888,
+2026-12-21 02:13:46    repeats: {
+2026-12-21 02:13:46      blank: [ 0, 0, 0 ],
+2026-12-21 02:13:46      half: [ 83, 83, 83 ],
+2026-12-21 02:13:46      ideal: [ 100, 100, 100 ],
+2026-12-21 02:13:46      occlusion: [ 'insufficient', 'insufficient', 'insufficient' ]
+2026-12-21 02:13:46    }
+2026-12-21 02:13:46  } { peakLocalOllamaRssKiB: null }

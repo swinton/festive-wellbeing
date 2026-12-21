@@ -3,8 +3,9 @@ services:
     name: festive-ollama
     runtime: docker
     region: oregon
-    plan: 2c-8g
-    dockerfilePath: ./deploy/ollama.Dockerfile
+    plan: 2c-4g
+    rootDir: deploy
+    dockerfilePath: ./Dockerfile
     autoDeployTrigger: "off"
     envVars:
       - key: PORT
@@ -21,7 +22,4 @@ services:
       - key: MODE
         value: ollama
       - key: OLLAMA_HOSTPORT
-        fromService:
-          type: pserv
-          name: festive-ollama
-          property: hostport
+        value: festive-ollama:11434

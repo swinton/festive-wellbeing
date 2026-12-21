@@ -1,0 +1,853 @@
+{
+  "version": "0.40.25",
+  "model": "qwen3-vl:2b-instruct",
+  "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 384
+  },
+  "peakLocalOllamaRssKiB": 2718448,
+  "summary": {
+    "requests": 23,
+    "errors": 0,
+    "scorable": 12,
+    "graded": 12,
+    "comparablePairs": 63,
+    "rankingAgreement": 1,
+    "meanAbsoluteError": 0.08333333333333333,
+    "gradeAgreement": 1,
+    "insufficientRecall": 1,
+    "falseAbstentions": 0,
+    "p95Ms": 271,
+    "repeats": {
+      "blank": [
+        0,
+        0,
+        0
+      ],
+      "half": [
+        83,
+        83,
+        83
+      ],
+      "ideal": [
+        100,
+        100,
+        100
+      ],
+      "occlusion": [
+        "insufficient",
+        "insufficient",
+        "insufficient"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "blank",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 0,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 0
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 0,
+        "grade": "F",
+        "feedback": "A pristine beginning. Five optimal colours have been selected on your behalf."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 0,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 0
+        },
+        "observations": [
+          "All eighteen regions are awaiting their first colour."
+        ],
+        "score": 0,
+        "grade": "F",
+        "feedback": "A pristine beginning. Five optimal colours have been selected on your behalf."
+      },
+      "ms": 1053
+    },
+    {
+      "id": "one",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 6,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 67,
+        "grade": "D",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 6,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 67,
+        "grade": "D",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "ms": 149
+    },
+    {
+      "id": "half",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 50,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 83,
+        "grade": "B",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 50,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 83,
+        "grade": "B",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "ms": 152
+    },
+    {
+      "id": "wrong-palette",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 45,
+        "grade": "F",
+        "feedback": "The little numbers would welcome a closer acquaintance with their allotted colours."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Some shades appear to be outside the five selected colours."
+        ],
+        "score": 45,
+        "grade": "F",
+        "feedback": "The little numbers would welcome a closer acquaintance with their allotted colours."
+      },
+      "ms": 143
+    },
+    {
+      "id": "unauthorised",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 78,
+          "palette": 78,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 88,
+        "grade": "B",
+        "feedback": "The little numbers would welcome a closer acquaintance with their allotted colours."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 78,
+          "palette": 78,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Some shades appear to be outside the five selected colours."
+        ],
+        "score": 88,
+        "grade": "B",
+        "feedback": "The little numbers would welcome a closer acquaintance with their allotted colours."
+      },
+      "ms": 154
+    },
+    {
+      "id": "swapped",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 0,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 65,
+        "grade": "D",
+        "feedback": "The little numbers would welcome a closer acquaintance with their allotted colours."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 0,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Some colours appear to have exchanged places."
+        ],
+        "score": 65,
+        "grade": "D",
+        "feedback": "The little numbers would welcome a closer acquaintance with their allotted colours."
+      },
+      "ms": 158
+    },
+    {
+      "id": "small-omission",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 94,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 98,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 94,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 98,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "ms": 145
+    },
+    {
+      "id": "outside-lines",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 25
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 93,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 25
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 93,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "ms": 145
+    },
+    {
+      "id": "uneven",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 75,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 50
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 86,
+        "grade": "B",
+        "feedback": "A slightly steadier stroke may yield further contentment."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 78,
+          "mapping": 96,
+          "palette": 96,
+          "craftsmanship": 50
+        },
+        "observations": [
+          "Some colours appear to have exchanged places."
+        ],
+        "score": 85,
+        "grade": "B",
+        "feedback": "A slightly steadier stroke may yield further contentment."
+      },
+      "ms": 151
+    },
+    {
+      "id": "ideal",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "ms": 139
+    },
+    {
+      "id": "rotation",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "ms": 142
+    },
+    {
+      "id": "poor-lighting",
+      "attempt": 1,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "ms": 148
+    },
+    {
+      "id": "occlusion",
+      "attempt": 1,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "responses": [
+        "{\n  \"observation\": \"The second image shows a partially visible, 5\",\"subject\": \"partial tree\" }"
+      ],
+      "actual": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Please photograph the tree straight on, with a narrow, even margin around it."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "ms": 270
+    },
+    {
+      "id": "unrelated",
+      "attempt": 1,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "responses": [
+        "{\n  \"observation\": \"The second image is a single, solid blue oval\",\n  \"subject\": \"other\"\n}"
+      ],
+      "actual": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Please photograph the tree straight on, with a narrow, even margin around it."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "ms": 235
+    },
+    {
+      "id": "crayons",
+      "attempt": 1,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "responses": [
+        "{\n  \"observation\": \"The second image shows a vertical arrangement\", \"subject\": \"other\" }"
+      ],
+      "actual": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Please photograph the tree straight on, with a narrow, even margin around it."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "ms": 231
+    },
+    {
+      "id": "blank",
+      "attempt": 2,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 0,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 0
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 0,
+        "grade": "F",
+        "feedback": "A pristine beginning. Five optimal colours have been selected on your behalf."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 0,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 0
+        },
+        "observations": [
+          "All eighteen regions are awaiting their first colour."
+        ],
+        "score": 0,
+        "grade": "F",
+        "feedback": "A pristine beginning. Five optimal colours have been selected on your behalf."
+      },
+      "ms": 149
+    },
+    {
+      "id": "half",
+      "attempt": 2,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 50,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 83,
+        "grade": "B",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 50,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 83,
+        "grade": "B",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "ms": 150
+    },
+    {
+      "id": "ideal",
+      "attempt": 2,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "ms": 139
+    },
+    {
+      "id": "occlusion",
+      "attempt": 2,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "responses": [
+        "{\n  \"observation\": \"The second image shows a partially visible, 5\",\"subject\": \"partial tree\" }"
+      ],
+      "actual": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Please photograph the tree straight on, with a narrow, even margin around it."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "ms": 271
+    },
+    {
+      "id": "blank",
+      "attempt": 3,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 0,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 0
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 0,
+        "grade": "F",
+        "feedback": "A pristine beginning. Five optimal colours have been selected on your behalf."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 0,
+          "mapping": 0,
+          "palette": 0,
+          "craftsmanship": 0
+        },
+        "observations": [
+          "All eighteen regions are awaiting their first colour."
+        ],
+        "score": 0,
+        "grade": "F",
+        "feedback": "A pristine beginning. Five optimal colours have been selected on your behalf."
+      },
+      "ms": 151
+    },
+    {
+      "id": "half",
+      "attempt": 3,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 50,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 83,
+        "grade": "B",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 50,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 83,
+        "grade": "B",
+        "feedback": "A few more strokes will bring the remaining spaces into the festivities."
+      },
+      "ms": 149
+    },
+    {
+      "id": "ideal",
+      "attempt": 3,
+      "expected": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "responses": [
+        "{\n  \"visible\": true\n}"
+      ],
+      "actual": {
+        "evidence": "sufficient",
+        "scores": {
+          "completeness": 100,
+          "mapping": 100,
+          "palette": 100,
+          "craftsmanship": 100
+        },
+        "observations": [
+          "Every colour detected has found its allotted place."
+        ],
+        "score": 100,
+        "grade": "A",
+        "feedback": "Your happiness is consistent with our projections."
+      },
+      "ms": 143
+    },
+    {
+      "id": "occlusion",
+      "attempt": 3,
+      "expected": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Synthetic benchmark target."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "responses": [
+        "{\n  \"observation\": \"The second image shows a partially visible, 5\",\"subject\": \"partial tree\" }"
+      ],
+      "actual": {
+        "evidence": "insufficient",
+        "scores": null,
+        "observations": [
+          "Please photograph the tree straight on, with a narrow, even margin around it."
+        ],
+        "feedback": "A little more light and the whole tree in view would help us enormously."
+      },
+      "ms": 266
+    }
+  ]
+}

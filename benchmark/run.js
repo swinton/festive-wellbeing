@@ -1,3 +1,5 @@
+import sharp from 'sharp'
+import { failures } from "./gates.js"
 import { execFile } from 'node:child_process'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { promisify } from 'node:util'
@@ -14,7 +16,7 @@ async function api(path) {
 }
 const {version} = await api('/api/version')
 const digest = (await api('/api/tags')).models.find(m => m.name === model)?.digest
-if (version !== '0.15.6' || !digest?.replace(/^sha256:/,'').startsWith('afc393e3572c')) {
+if (version !== '0.40.25' || !digest?.replace(/^sha256:/,'').startsWith('afc393e3572c')) {
   throw new Error('Check Ollama version and model digest against benchmark/README.md')
 }
 const rows = []
@@ -25,7 +27,7 @@ let peakLocalOllamaRssKiB = null
 async function sample() {
   try {
     const {stdout} = await promisify(execFile)('ps', ['-axo', 'rss=,comm='])
-    const rss = stdout.split('\n').filter(line => /(?:\/|\s)ollama(?:$|[-_])/i.test(line))
+    const rss = stdout.split('\n').filter(line => /(?:\/|\s)(?:ollama|llama-server)(?:$|[-_])/i.test(line))
       .reduce((sum,line) => sum + parseInt(line,10), 0)
     if (rss) peakLocalOllamaRssKiB = Math.max(peakLocalOllamaRssKiB ?? 0,rss)
   } catch { /* unsupported host */ }
@@ -37,11 +39,11 @@ try {
     for (const {id,evidence,scores} of cases) {
       if (attempt > 1 && !['ideal','blank','half','occlusion'].includes(id)) continue
       const expected = assess({evidence,scores,observations:['Synthetic benchmark target.']})
-      const image = await readFile(fixture(id+'.png'))
+      const image = await sharp(await readFile(fixture(id+'.png'))).resize(1024,1024,{fit:'inside',withoutEnlargement:true}).flatten({background:'white'}).jpeg({quality:90}).toBuffer()
       const row = {id,attempt,expected}
       const start = performance.now()
       try {
-        row.actual = assess(await infer(image, AbortSignal.timeout(120000), raw => { row.raw = raw }))
+        row.actual = assess(await infer(image, AbortSignal.timeout(120000), raw => { (row.responses ??= []).push(raw) }))
       } catch (error) {
         row.error = error.name
       }
@@ -54,4 +56,8 @@ try {
   }
 } finally { clearInterval(timer) }
 console.log(out.pathname, summarise(rows), {peakLocalOllamaRssKiB})
-if (rows.some(row => row.error)) process.exitCode = 1
+const failed = failures(summarise(rows))
+if (failed.length) {
+  console.error('Failed release checks:',failed.join(', '))
+  process.exitCode = 1
+}

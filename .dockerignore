@@ -8,3 +8,9 @@
 !src/**
 !deploy/
 !deploy/**
+!benchmark/
+!benchmark/*.js
+!benchmark/fixtures/
+!benchmark/fixtures/*.png
+!benchmark/fixtures/manifest.json
+benchmark/results/
