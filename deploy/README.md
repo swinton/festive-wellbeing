@@ -8,7 +8,7 @@ With Docker available, run from the repository root on a clean test host. The bu
 
 ```sh
 docker build -t centre-web .
-docker build -f deploy/ollama.Dockerfile -t centre-model .
+docker build -f deploy/Dockerfile -t centre-model .
 docker network create centre-test
 docker run -d --name festive-ollama --network centre-test --cpus=2 --memory=8g centre-model
 docker run -d --name festive-web --network centre-test --memory=512m -p 127.0.0.1:3000:3000 -e OLLAMA_HOSTPORT=festive-ollama:11434 centre-web

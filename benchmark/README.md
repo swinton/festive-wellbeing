@@ -2,7 +2,7 @@
 
 **No-go for real grading pending evidence.** Ollama was unavailable in the development environment. No model measurements or quality claims are available. Mock UI results carry no evaluation value.
 
-Install [Ollama 0.15.6](https://github.com/ollama/ollama/releases/tag/v0.15.6), start `ollama serve` if necessary and run from the repository root with dependencies installed.
+Install [Ollama 0.40.25](https://github.com/ollama/ollama/releases/tag/v0.40.25), start `ollama serve` if necessary and run from the repository root with dependencies installed.
 
 ```sh
 ollama pull qwen3-vl:2b-instruct

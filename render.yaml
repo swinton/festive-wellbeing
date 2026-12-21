@@ -4,7 +4,7 @@ services:
     runtime: docker
     region: oregon
     plan: 2c-8g
-    dockerfilePath: ./deploy/ollama.Dockerfile
+    dockerfilePath: ./deploy/Dockerfile
     autoDeployTrigger: "off"
     envVars:
       - key: PORT
