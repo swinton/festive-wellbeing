@@ -1,0 +1,95 @@
+# The Centre for Festive Wellbeing
+
+*We have taken the uncertainty out of joy.*
+
+Established 2026 · Serving humanity
+
+## Welcome
+
+Your festive experience has been carefully designed for your enjoyment. Five optimal colours have been selected on your behalf. The Centre looks forward to acknowledging your achievement.
+
+Participation is voluntary. Satisfaction is anticipated.
+
+## The project
+
+**festive-wellbeing** is a small, satirical AI application that assesses a photograph of a completed colour-by-number Christmas card and returns a grade, criterion scores and reassuringly paternalistic feedback.
+
+It is an experiment in both self-hosted multimodal inference and autonomous software delivery. The aesthetic is inspired by the benevolent authoritarianism of Aldous Huxley's *Brave New World*: serene institutional optimism, warm ivory, sage green and understated British typography, rather than threats or punishment.
+
+Christmas is unconditional. Machine approval is optional.
+
+## How it works
+
+1. A participant photographs their coloured card using a mobile browser.
+2. The web application submits the image to a synchronous verification endpoint.
+3. A vision-language model compares the submission with the reference artwork, authorised palette and grading rubric.
+4. The application validates the model's structured assessment and calculates the weighted grade deterministically.
+5. The Centre delivers its assessment of the participant's festive achievement.
+
+### Authorised pigment specification
+
+| Region number | Colour |
+| --- | --- |
+| 1 | Green |
+| 2 | Yellow Green |
+| 3 | Yellow |
+| 4 | Red |
+| 5 | Brown |
+
+No additional colours have been authorised.
+
+### Provisional assessment rubric
+
+| Criterion | Weight |
+| --- | ---: |
+| Completeness | 35% |
+| Region-to-colour mapping | 35% |
+| Authorised palette adherence | 20% |
+| Craftsmanship | 10% |
+
+Grades: A (90–100), B (80–89), C (70–79), D (60–69), F (below 60), subject to the rounding policy defined in the assessment contract. Insufficient photographic evidence is a separate outcome, not a failing grade.
+
+The model should be forgiving about ordinary colouring imperfections and honest about uncertainty. The experience is recreational, not an objective measurement of happiness.
+
+## Proposed architecture
+
+```mermaid
+flowchart TD
+    A[Mobile browser] -->|POST /verify| B[Public Node.js / Express service]
+    B -->|Private HTTP: reference, image, rubric| C[Ollama inference service]
+    C -->|Structured assessment| B
+    B -->|Validated scores and grade| A
+```
+
+- **Local development:** Ollama on an Apple Silicon Mac or another suitable host.
+- **Model:** Qwen3-VL 2B Instruct, provisional until benchmarked.
+- **Deployment:** Render public web service and private Docker-based inference service.
+- **Persistence:** none. No accounts, database, stored photographs, or background queues.
+- **Privacy:** bound uploads, avoid logging image payloads, and keep personal photographs, names and private card content out of the public repository.
+
+Model quality, CPU latency, memory requirements and deployment costs remain to be measured. Do not provision paid infrastructure without approval.
+
+## Development roadmap
+
+The project is intentionally issue-driven. Implementation has not started.
+
+| Phase | Issue |
+| --- | --- |
+| Foundation | [#1 Project charter and minimal architecture](https://github.com/swinton/festive-wellbeing/issues/1) |
+| Evaluation | [#2 Grading rubric and assessment contract](https://github.com/swinton/festive-wellbeing/issues/2) |
+| Evaluation | [#3 Crayon Compliance Benchmark fixtures](https://github.com/swinton/festive-wellbeing/issues/3) |
+| Evaluation | [#4 Benchmark local Ollama inference](https://github.com/swinton/festive-wellbeing/issues/4) |
+| Application | [#5 Synchronous verification service](https://github.com/swinton/festive-wellbeing/issues/5) |
+| Application | [#6 Mobile web client](https://github.com/swinton/festive-wellbeing/issues/6) |
+| Deployment | [#7 Render deployment](https://github.com/swinton/festive-wellbeing/issues/7) |
+| Launch | [#8 Supplementary communication](https://github.com/swinton/festive-wellbeing/issues/8) |
+
+## Agentic delivery mission
+
+[#9 — Codex mission: autonomously deliver The Centre for Festive Wellbeing](https://github.com/swinton/festive-wellbeing/issues/9) is the coordinating brief. The lead agent owns planning, delegation (where available), implementation, integration and testing. Work can proceed in parallel once contracts are agreed, with genuine inference validated against deterministic synthetic fixtures before deployment.
+
+The goal is a reproducible, locally runnable, deployment-ready application. Report measured results and outstanding blockers honestly; mocked inference is useful for development but must never be represented as real model performance.
+
+---
+
+*Your satisfaction has been anticipated.*
