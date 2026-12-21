@@ -1,0 +1,10 @@
+**
+!package*.json
+!assets/
+!assets/**
+!public/
+!public/**
+!src/
+!src/**
+!deploy/
+!deploy/**

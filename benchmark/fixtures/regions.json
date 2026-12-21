@@ -1,0 +1,83 @@
+{
+  "palette": [
+    "#288347",
+    "#A6CC38",
+    "#FFD438",
+    "#D83B3B",
+    "#8B522F"
+  ],
+  "regions": [
+    {
+      "id": "star",
+      "pigment": 3
+    },
+    {
+      "id": "tier-1-left",
+      "pigment": 1
+    },
+    {
+      "id": "tier-1-right",
+      "pigment": 2
+    },
+    {
+      "id": "tier-2-left",
+      "pigment": 2
+    },
+    {
+      "id": "tier-2-right",
+      "pigment": 1
+    },
+    {
+      "id": "tier-3-left",
+      "pigment": 1
+    },
+    {
+      "id": "tier-3-right",
+      "pigment": 2
+    },
+    {
+      "id": "tier-4-left",
+      "pigment": 2
+    },
+    {
+      "id": "tier-4-right",
+      "pigment": 1
+    },
+    {
+      "id": "trunk",
+      "pigment": 5
+    },
+    {
+      "id": "tier-1-ornament-left",
+      "pigment": 3
+    },
+    {
+      "id": "tier-1-ornament-right",
+      "pigment": 4
+    },
+    {
+      "id": "tier-2-ornament-left",
+      "pigment": 4
+    },
+    {
+      "id": "tier-2-ornament-right",
+      "pigment": 3
+    },
+    {
+      "id": "tier-3-ornament-left",
+      "pigment": 3
+    },
+    {
+      "id": "tier-3-ornament-right",
+      "pigment": 4
+    },
+    {
+      "id": "tier-4-ornament-left",
+      "pigment": 4
+    },
+    {
+      "id": "tier-4-ornament-right",
+      "pigment": 3
+    }
+  ]
+}

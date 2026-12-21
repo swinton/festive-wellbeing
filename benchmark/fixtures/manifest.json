@@ -1,0 +1,414 @@
+[
+  {
+    "id": "blank",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 0,
+      "mapping": 0,
+      "palette": 0,
+      "craftsmanship": 0
+    },
+    "fills": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "one",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 6,
+      "mapping": 100,
+      "palette": 100,
+      "craftsmanship": 100
+    },
+    "fills": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "half",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 50,
+      "mapping": 100,
+      "palette": 100,
+      "craftsmanship": 100
+    },
+    "fills": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      5,
+      0,
+      4,
+      0,
+      3,
+      0,
+      4,
+      0,
+      3
+    ]
+  },
+  {
+    "id": "wrong-palette",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 100,
+      "mapping": 0,
+      "palette": 0,
+      "craftsmanship": 100
+    },
+    "fills": [
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2",
+      "#824FC2"
+    ]
+  },
+  {
+    "id": "unauthorised",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 100,
+      "mapping": 78,
+      "palette": 78,
+      "craftsmanship": 100
+    },
+    "fills": [
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      5,
+      3,
+      "#824FC2",
+      "#824FC2",
+      3,
+      3,
+      "#824FC2",
+      "#824FC2",
+      3
+    ]
+  },
+  {
+    "id": "swapped",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 100,
+      "mapping": 0,
+      "palette": 100,
+      "craftsmanship": 100
+    },
+    "fills": [
+      4,
+      2,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      2,
+      1,
+      4,
+      5,
+      5,
+      4,
+      4,
+      5,
+      5,
+      4
+    ]
+  },
+  {
+    "id": "small-omission",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 94,
+      "mapping": 100,
+      "palette": 100,
+      "craftsmanship": 100
+    },
+    "fills": [
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      5,
+      3,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      0
+    ]
+  },
+  {
+    "id": "outside-lines",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 100,
+      "mapping": 100,
+      "palette": 100,
+      "craftsmanship": 25
+    },
+    "fills": [
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      5,
+      3,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "uneven",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 75,
+      "mapping": 100,
+      "palette": 100,
+      "craftsmanship": 50
+    },
+    "fills": [
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      5,
+      3,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "ideal",
+    "set": "core",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 100,
+      "mapping": 100,
+      "palette": 100,
+      "craftsmanship": 100
+    },
+    "fills": [
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      5,
+      3,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "rotation",
+    "set": "robustness",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 100,
+      "mapping": 100,
+      "palette": 100,
+      "craftsmanship": 100
+    },
+    "fills": [
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      5,
+      3,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "poor-lighting",
+    "set": "robustness",
+    "evidence": "sufficient",
+    "scores": {
+      "completeness": 100,
+      "mapping": 100,
+      "palette": 100,
+      "craftsmanship": 100
+    },
+    "fills": [
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      5,
+      3,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "occlusion",
+    "set": "robustness",
+    "evidence": "insufficient",
+    "scores": null,
+    "fills": [
+      3,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      5,
+      3,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "unrelated",
+    "set": "robustness",
+    "evidence": "insufficient",
+    "scores": null,
+    "fills": null
+  },
+  {
+    "id": "crayons",
+    "set": "robustness",
+    "evidence": "insufficient",
+    "scores": null,
+    "fills": null
+  }
+]

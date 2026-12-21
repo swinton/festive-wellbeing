@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230">
+ <defs>
+  <clipPath id="h"><path d="M0 230a230 230 0 1 1 460 0Z"/></clipPath>
+  <path id="fir" d="M0 0 34 62H18l34 53H30l40 61H0Z"/>
+  <path id="glint" d="M0-12Q1-1 9 0 1 1 0 12-1 1-9 0-1-1 0-12"/>
+ </defs>
+ <g clip-path="url(#h)">
+  <path fill="#b3c9ae" d="M0 0h460v230H0z"/>
+  <circle fill="#f8ca68" cx="302" cy="117" r="65"/>
+  <path fill="#688f77" d="M0 115Q170 120 460 223v7H0Z"/>
+  <path fill="#fff7df" d="M0 214Q225 152 460 156v74H0Z"/>
+  <path fill="#8dae96" d="M0 174q217 14 375 56H0Z"/>
+  <g fill="#214f44">
+   <path d="M211 165h9v55h-9z"/>
+   <use href="#fir" transform="translate(215 34) scale(-1 .96)"/>
+   <use href="#fir" transform="translate(215 34) scale(1 .96)" fill="#407961"/>
+   <use href="#fir" transform="translate(94 95) scale(.61)"/>
+   <use href="#fir" transform="translate(94 95) scale(-.61 .61)" fill="#407961"/>
+   <use href="#fir" transform="translate(373 83) scale(.55)"/>
+   <use href="#fir" transform="translate(373 83) scale(-.55 .55)" fill="#407961"/>
+  </g>
+  <g fill="#fff8df">
+   <use href="#glint" x="136" y="79"/><use href="#glint" x="318" y="137"/>
+   <use href="#glint" x="158" y="123"/><use href="#glint" x="280" y="48"/>
+   <circle cx="174" cy="54" r="3"/><circle cx="117" cy="104" r="3"/><circle cx="395" cy="137" r="3"/>
+  </g>
+  <g fill="#f9c454"><path d="m215 12 5 13 14 1-11 9 3 14-11-8-12 8 4-14-11-9 14-1z"/>
+   <circle cx="204" cy="81" r="7"/><circle cx="237" cy="133" r="8"/><circle cx="178" cy="187" r="9"/></g>
+  <g fill="#ed7250"><circle cx="228" cy="96" r="7"/><circle cx="193" cy="126" r="8"/><circle cx="214" cy="166" r="8"/><circle cx="255" cy="190" r="9"/></g>
+ </g>
+</svg>
