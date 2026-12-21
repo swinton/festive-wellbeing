@@ -12,10 +12,10 @@ const reference = (await sharp(artwork, { density: 288 }).png().toBuffer()).toSt
 
 function contract(scan) {
   const format = {
-    type:'object',additionalProperties:false,required:scan ? ['visible','observation'] : ['observation','subject','scores'],
+    type:'object',additionalProperties:false,required:scan ? ['visible'] : ['observation','subject','scores'],
     properties:{
       ...(scan ? {visible:{type:'boolean'}} : {}),
-      observation:{type:'string',minLength:1,maxLength:150},
+      ...(scan ? {} : {observation:{type:'string',minLength:1,maxLength:45}}),
       ...(scan ? {} : {subject:{type:'string',enum:['other','partial tree','whole numbered tree']},scores:schema.properties.scores.anyOf[1]})
     }
   }
@@ -53,7 +53,7 @@ ${rubric}` },
   capture?.(result.message?.content)
   if (!result.done || result.done_reason === 'length') throw new SyntaxError('Incomplete response')
   const data = JSON.parse(result.message.content)
-  if (!valid(data) || !data.observation.trim()) throw Error('Invalid vision output')
+  if (!valid(data) || (!scan && !data.observation.trim())) throw Error('Invalid vision output')
   // Keep the model's free text out of the UI. It can echo private text, invent
   // details or end mid-sentence. Only the synthetic CLI captures raw output.
   const visible = scan ? data.visible : data.subject === 'whole numbered tree'
