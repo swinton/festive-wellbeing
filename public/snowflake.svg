@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32" stroke="#151513" stroke-width="1.35" fill="none">
+  <path id="arm" d="M0 0V-15M-4-12L0-8L4-12M-5-3L0-6L5-3"/>
+  <use href="#arm" transform="rotate(60)"/>
+  <use href="#arm" transform="rotate(120)"/>
+  <use href="#arm" transform="rotate(180)"/>
+  <use href="#arm" transform="rotate(240)"/>
+  <use href="#arm" transform="rotate(300)"/>
+</svg>
