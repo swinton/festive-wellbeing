@@ -1,4 +1,4 @@
-'use strict';
+import { personnelOutcome } from './hui.js';
 
 const byId = id => document.getElementById(id);
 const preview = byId('preview');
@@ -70,9 +70,14 @@ function display(data) {
   const graded = data.evidence === 'sufficient';
   if (!graded && data.evidence !== 'insufficient') throw new Error();
   showMode(data.mode);
+  const outcome = graded ? personnelOutcome(data.score) : null;
   byId('outcome').textContent = graded ?
-    (data.mode === 'mock' ? 'Example grade ' : 'Grade ') + data.grade + ' · ' + data.score + '/100' :
-    'A clearer view, please';
+    'Human Utility Index (HUI) · ' + data.score + '/100' : 'A clearer view, please';
+  byId('personnel').hidden = !graded;
+  byId('grade').textContent = graded ?
+    (data.mode === 'mock' ? 'Example grade ' : 'Grade ') + data.grade : '';
+  byId('classification').textContent = outcome?.classification ?? '';
+  byId('decision').textContent = outcome?.decision ?? '';
   byId('feedback').textContent = data.feedback;
   const scores = byId('scores');
   scores.replaceChildren();
