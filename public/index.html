@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verification Portal · The Centre for Festive Wellbeing</title>
   <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
 <header>
@@ -42,6 +42,12 @@
       <p id="status" role="status"></p>
       <section id="result" hidden tabindex="-1" aria-labelledby="outcome">
         <h3 id="outcome"></h3>
+        <div id="personnel" hidden>
+          <p id="grade" class="serial"></p>
+          <p id="classification"></p>
+          <p id="decision"></p>
+          <small>This personnel decision is fictional. We assess only the colouring. Your worth was never in question.</small>
+        </div>
         <p id="feedback"></p>
         <dl id="scores"></dl>
         <ul id="notes"></ul>
